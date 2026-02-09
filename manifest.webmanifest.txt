@@ -1,0 +1,16 @@
+{
+  "name": "برنامه بدنسازی یک ماهه",
+  "short_name": "Workout PWA",
+  "description": "برنامه بدنسازی یک ماهه – سطح مبتدی تا متوسط (آفلاین و قابل نصب)",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8ff",
+  "theme_color": "#0b5cff",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

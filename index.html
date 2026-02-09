@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b5cff" />
+  <meta name="description" content="برنامه بدنسازی یک ماهه – سطح مبتدی تا متوسط (PWA آفلاین)" />
+  <title>برنامه بدنسازی یک ماهه</title>
+
+  <!-- ✅ برای PWABuilder -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <style>
+    :root{
+      --bg:#f6f8ff;
+      --card:#ffffff;
+      --text:#0f172a;
+      --muted:#64748b;
+      --border:#e2e8f0;
+      --primary:#0b5cff;
+      --danger:#ef4444;
+      --shadow: 0 10px 30px rgba(2,6,23,.08);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      background: linear-gradient(180deg, var(--bg), #fff);
+      color:var(--text);
+    }
+    .topbar{
+      position:sticky; top:0;
+      background: rgba(246,248,255,.85);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--border);
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      z-index:20;
+    }
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{
+      width:44px; height:44px;
+      display:grid; place-items:center;
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+    }
+    h1{margin:0; font-size:18px}
+    .brand p{margin:2px 0 0; color:var(--muted); font-size:13px}
+
+    .actions{display:flex; gap:10px; align-items:center}
+    .btn{
+      border:1px solid var(--border);
+      background: var(--card);
+      padding:10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .btn.primary{
+      border-color: rgba(11,92,255,.35);
+      background: rgba(11,92,255,.10);
+      color: var(--primary);
+    }
+    .btn.danger{
+      border-color: rgba(239,68,68,.35);
+      background: rgba(239,68,68,.10);
+      color: var(--danger);
+    }
+
+    .container{max-width:1100px; margin: 18px auto; padding: 0 16px}
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 920px){
+      .row{grid-template-columns:1fr}
+    }
+
+    .field label{
+      display:block;
+      font-size:13px;
+      color: var(--muted);
+      margin-bottom:6px;
+    }
+    select{
+      width:100%;
+      padding:10px 12px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-weight:700;
+    }
+
+    .chips{display:flex; flex-wrap:wrap; gap:8px}
+    .chip{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--border);
+      color: var(--muted);
+      background:#fff;
+    }
+
+    .grid{
+      margin-top:16px;
+      display:grid;
+      grid-template-columns: 2fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .cardTitle h2{margin:0; font-size:18px}
+    .cardTitle p{margin:6px 0 0; color:var(--muted); font-size:13px}
+
+    .list{margin-top:14px; display:flex; flex-direction:column; gap:10px}
+
+    .item{
+      border:1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:12px;
+    }
+    @media (max-width: 720px){
+      .item{grid-template-columns:1fr}
+    }
+
+    .itemHeader{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+    .itemTitle{font-weight:900}
+    .itemMeta{color:var(--muted); font-size:12px; margin-top:4px}
+
+    .badge{
+      font-size:12px;
+      border:1px solid var(--border);
+      background:#fff;
+      padding:6px 10px;
+      border-radius:999px;
+      color: var(--muted);
+      font-weight:800;
+    }
+
+    .controls{
+      display:grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap:8px;
+      align-items:end;
+    }
+    .controls label{font-size:12px; color:var(--muted); display:block; margin-bottom:5px}
+    .controls input{
+      width:100%;
+      padding:10px 10px;
+      border-radius: 14px;
+      border:1px solid var(--border);
+      background:#fff;
+      font-weight:800;
+    }
+
+    .checkRow{display:flex; gap:10px; align-items:center; margin-top:10px}
+    .checkRow input{width:18px; height:18px}
+    .small{color:var(--muted); font-size:12px}
+
+    .footerNote{
+      margin-top:12px;
+      padding-top:12px;
+      border-top:1px dashed var(--border);
+      color: var(--muted);
+      font-size:13px;
+    }
+
+    .bullets{margin:12px 0 0; padding:0 18px; color:var(--text)}
+    .bullets li{margin:8px 0; color: var(--muted)}
+    .bullets b{color: var(--text)}
+
+    .mini{
+      margin-top:14px;
+      padding: 12px;
+      border-radius: 16px;
+      border:1px solid var(--border);
+      background: rgba(11,92,255,.06);
+    }
+    .mini h3{margin:0 0 6px; font-size:14px}
+    .mini p{margin:0; color:var(--muted); font-size:13px}
+
+    .bottom{
+      max-width:1100px;
+      margin: 16px auto 22px;
+      padding: 0 16px;
+      color: var(--muted);
+      font-size:12px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    .sep{opacity:.55}
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">💪</div>
+      <div>
+        <h1>برنامه بدنسازی یک ماهه</h1>
+        <p>سطح مبتدی تا متوسط • ۴ روز تمرین • آفلاین • قابل نصب اندروید</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnInstall" class="btn primary" hidden>نصب</button>
+      <button id="btnReset" class="btn danger">ریست</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="row">
+        <div class="field">
+          <label>انتخاب هفته</label>
+          <select id="weekSelect">
+            <option value="1">هفته ۱ (فرم صحیح)</option>
+            <option value="2">هفته ۲ (+۵٪ وزنه)</option>
+            <option value="3">هفته ۳ (+۱ ست حرکات اصلی)</option>
+            <option value="4">هفته ۴ (همان وزنه هفته ۳، اجرای تمیزتر)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>انتخاب روز تمرین</label>
+          <select id="daySelect">
+            <option value="day1">روز ۱: بالاتنه (سینه/سرشانه/پشت بازو)</option>
+            <option value="day2">روز ۲: پایین‌تنه (پا/شکم)</option>
+            <option value="day3">روز ۳: پشت/جلو بازو</option>
+            <option value="day4">روز ۴: پایین‌تنه + HIIT</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>تقویم پیشنهادی</label>
+          <div class="chips">
+            <span class="chip">شنبه: بالاتنه</span>
+            <span class="chip">یکشنبه: پایین‌تنه</span>
+            <span class="chip">دوشنبه: استراحت</span>
+            <span class="chip">سه‌شنبه: بالاتنه</span>
+            <span class="chip">چهارشنبه: پایین‌تنه</span>
+            <span class="chip">پنجشنبه/جمعه: استراحت</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>راهنما</label>
+          <div class="chips">
+            <span class="chip">استراحت: ۶۰–۹۰ ثانیه</span>
+            <span class="chip">حرکات اصلی: ۹۰–۱۲۰ ثانیه</span>
+            <span class="chip">شدت: RIR≈2</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <section class="card">
+        <div class="cardTitle">
+          <h2 id="planTitle">روز ۱</h2>
+          <p>ثبت وزنه و یادداشت برای هر حرکت (ذخیره خودکار)</p>
+        </div>
+
+        <div id="exerciseList" class="list"></div>
+
+        <div class="footerNote">
+          <strong>نکته هفته:</strong>
+          <span id="weekNote"></span>
+        </div>
+      </section>
+
+      <aside class="card">
+        <div class="cardTitle">
+          <h2>راهنمای تغذیه/ریکاوری</h2>
+          <p>برای نتیجه بهتر در ۱ ماه</p>
+        </div>
+        <ul class="bullets">
+          <li><b>گرم‌کردن:</b> ۵–۸ دقیقه هوازی + ۲ ست سبک از حرکت اول</li>
+          <li><b>استراحت بین ست‌ها:</b> ۶۰–۹۰ ثانیه (اصلی‌ها ۹۰–۱۲۰)</li>
+          <li><b>آب:</b> حداقل ۲.۵ لیتر در روز</li>
+          <li><b>خواب:</b> ۷–۸ ساعت</li>
+          <li><b>بعد تمرین:</b> پروتئین + کربوهیدرات (مثلاً موز + تخم‌مرغ)</li>
+        </ul>
+
+        <div class="mini">
+          <h3>HIIT (روز ۴)</h3>
+          <p>۱۰ دقیقه: ۳۰ ثانیه دو سریع + ۳۰ ثانیه راه رفتن (۱۰ دور)</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span id="status">آماده</span>
+    <span class="sep">•</span>
+    <span>ذخیره‌سازی: LocalStorage</span>
+    <span class="sep">•</span>
+    <span>Service Worker: فعال</span>
+  </footer>
+
+  <script>
+    /************ برنامه ************/
+    const PLAN = {
+      day1: {
+        title: "روز ۱: بالاتنه (سینه، سرشانه، پشت بازو)",
+        items: [
+          { id: "bench_db", name: "پرس سینه دمبل", sets: 4, reps: "10" },
+          { id: "incline_db", name: "پرس بالا سینه دمبل", sets: 3, reps: "10" },
+          { id: "fly_db", name: "قفسه سینه دمبل", sets: 3, reps: "12" },
+          { id: "ohp_db", name: "پرس سرشانه دمبل", sets: 3, reps: "10" },
+          { id: "lat_raise", name: "نشر جانب", sets: 3, reps: "12" },
+          { id: "triceps_pushdown", name: "پشت بازو سیم‌کش", sets: 3, reps: "12" },
+          { id: "dip_or_kick", name: "دیپ یا پشت بازو دمبل", sets: 2, reps: "10" }
+        ]
+      },
+      day2: {
+        title: "روز ۲: پایین‌تنه (پا و شکم)",
+        items: [
+          { id: "squat", name: "اسکوات", sets: 4, reps: "10" },
+          { id: "leg_press", name: "پرس پا", sets: 3, reps: "12" },
+          { id: "leg_ext", name: "جلو پا دستگاه", sets: 3, reps: "12" },
+          { id: "leg_curl", name: "پشت پا خوابیده", sets: 3, reps: "12" },
+          { id: "calf_stand", name: "ساق پا ایستاده", sets: 4, reps: "15" },
+          { id: "situp", name: "دراز و نشست", sets: 3, reps: "20" },
+          { id: "plank", name: "پلانک", sets: 3, reps: "30 ثانیه" }
+        ]
+      },
+      day3: {
+        title: "روز ۳: پشت و جلو بازو",
+        items: [
+          { id: "lat_pd", name: "لت سیم‌کش یا بارفیکس", sets: 4, reps: "10" },
+          { id: "row_db", name: "پارویی دمبل", sets: 3, reps: "10" },
+          { id: "seated_row", name: "قایقی یا تی‌بار", sets: 3, reps: "12" },
+          { id: "curl_bb", name: "جلو بازو هالتر", sets: 3, reps: "10" },
+          { id: "alt_curl", name: "جلو بازو دمبل تناوبی", sets: 3, reps: "12" },
+          { id: "hammer", name: "جلو بازو چکشی", sets: 2, reps: "12" }
+        ]
+      },
+      day4: {
+        title: "روز ۴: پایین‌تنه + HIIT",
+        items: [
+          { id: "lunge", name: "لانج دمبل", sets: 3, reps: "10 هر پا" },
+          { id: "rdl", name: "ددلیفت رومانیایی", sets: 3, reps: "10" },
+          { id: "leg_ext2", name: "جلو پا دستگاه", sets: 3, reps: "12" },
+          { id: "calf_seat", name: "ساق پا نشسته", sets: 3, reps: "15" },
+          { id: "crunch", name: "کرانچ شکم", sets: 3, reps: "20" },
+          { id: "hiit", name: "HIIT", sets: 1, reps: "۱۰ دقیقه (۳۰ ثانیه دو + ۳۰ ثانیه راه رفتن × ۱۰)" }
+        ]
+      }
+    };
+
+    const WEEK_NOTES = {
+      1: "هفته ۱: وزنه متوسط، تمرکز روی فرم صحیح.",
+      2: "هفته ۲: حدود ۵٪ افزایش وزنه نسبت به هفته ۱.",
+      3: "هفته ۳: برای حرکات اصلی (اول هر روز) یک ست اضافه کن.",
+      4: "هفته ۴: همان وزنه هفته ۳، اجرای تمیزتر و کنترل بهتر."
+    };
+
+    /************ ذخیره ************/
+    const LS_KEY = "workout_pwa_builder_v1";
+    const weekSelect = document.getElementById("weekSelect");
+    const daySelect  = document.getElementById("daySelect");
+    const exerciseList = document.getElementById("exerciseList");
+    const planTitle = document.getElementById("planTitle");
+    const weekNote = document.getElementById("weekNote");
+    const statusEl = document.getElementById("status");
+
+    function setStatus(msg){ statusEl.textContent = msg; }
+    function loadState(){
+      try { return JSON.parse(localStorage.getItem(LS_KEY)) ?? {}; }
+      catch { return {}; }
+    }
+    function saveState(state){
+      localStorage.setItem(LS_KEY, JSON.stringify(state));
+    }
+    function getKey(week, day, exId){
+      return `${week}__${day}__${exId}`;
+    }
+    function debounce(fn, ms){
+      let t;
+      return (...args) => {
+        clearTimeout(t);
+        t = setTimeout(() => fn(...args), ms);
+      };
+    }
+    function escapeHtml(str){
+      return String(str ?? "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+    function cssEscapeId(id){
+      return id.replaceAll(/[^a-zA-Z0-9_\-]/g, "\\$&");
+    }
+
+    function render(){
+      const week = Number(weekSelect.value);
+      const day = daySelect.value;
+      const dayData = PLAN[day];
+      const state = loadState();
+
+      planTitle.textContent = dayData.title;
+      weekNote.textContent = WEEK_NOTES[week] ?? "";
+      exerciseList.innerHTML = "";
+
+      dayData.items.forEach((ex, idx) => {
+        const k = getKey(week, day, ex.id);
+        const saved = state[k] ?? { weight: "", done: false, note: "" };
+        const effectiveSets = (week === 3 && idx === 0) ? ex.sets + 1 : ex.sets;
+
+        const el = document.createElement("div");
+        el.className = "item";
+        el.innerHTML = `
+          <div>
+            <div class="itemHeader">
+              <div>
+                <div class="itemTitle">${ex.name}</div>
+                <div class="itemMeta">${effectiveSets} ست × ${ex.reps} تکرار</div>
+              </div>
+              <span class="badge">${idx+1}</span>
+            </div>
+
+            <div class="checkRow">
+              <input type="checkbox" id="done_${k}" ${saved.done ? "checked" : ""} />
+              <label for="done_${k}" class="small">انجام شد</label>
+              <span class="small">• ذخیره خودکار</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="controls">
+              <div>
+                <label>وزنه (کیلو)</label>
+                <input inputmode="decimal" placeholder="مثلاً 20" id="w_${k}" value="${escapeHtml(saved.weight)}" />
+              </div>
+              <div>
+                <label>یادداشت</label>
+                <input placeholder="فرم، درد، ..." id="n_${k}" value="${escapeHtml(saved.note)}" />
+              </div>
+              <div>
+                <label>یادآور هفته</label>
+                <input disabled value="${week === 1 ? "فرم" : week === 2 ? "+۵٪" : week === 3 ? "+۱ ست" : "کنترل"}" />
+              </div>
+            </div>
+          </div>
+        `;
+        exerciseList.appendChild(el);
+
+        const done = el.querySelector(`#done_${cssEscapeId(k)}`);
+        const w = el.querySelector(`#w_${cssEscapeId(k)}`);
+        const n = el.querySelector(`#n_${cssEscapeId(k)}`);
+
+        const persist = () => {
+          const next = loadState();
+          next[k] = { weight: w.value.trim(), done: done.checked, note: n.value.trim() };
+          saveState(next);
+          setStatus("ذخیره شد ✅");
+          setTimeout(() => setStatus("آماده"), 800);
+        };
+
+        done.addEventListener("change", persist);
+        w.addEventListener("input", debounce(persist, 250));
+        n.addEventListener("input", debounce(persist, 250));
+      });
+    }
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      localStorage.removeItem(LS_KEY);
+      render();
+      setStatus("ریست شد ♻️");
+      setTimeout(() => setStatus("آماده"), 900);
+    });
+
+    weekSelect.addEventListener("change", render);
+    daySelect.addEventListener("change", render);
+
+    /************ نصب ************/
+    let deferredPrompt = null;
+    const btnInstall = document.getElementById("btnInstall");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      btnInstall.hidden = false;
+    });
+    btnInstall.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      btnInstall.hidden = true;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+    });
+
+    /************ Service Worker (فایل جدا) ************/
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try{
+          await navigator.serviceWorker.register("./sw.js");
+          setStatus("آفلاین آماده ✅");
+          setTimeout(() => setStatus("آماده"), 900);
+        }catch{
+          setStatus("ثبت آفلاین ناموفق");
+        }
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>
